@@ -63,8 +63,22 @@ body {
 .sidebar-card p { color: var(--purple-100); font-size: 13px; line-height: 1.5; }
 .label, .eyebrow { text-transform: uppercase; letter-spacing: .09em; font-size: 11px; color: var(--purple-400); font-weight: 800; }
 
-.main { padding: 28px; max-width: 1480px; width: 100%; }
-.topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin-bottom: 24px; }
+.main { padding: 28px; max-width: 1480px; width: 100%; min-width: 0; }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 24px;
+  position: sticky;
+  top: 10px;
+  z-index: 20;
+  background: rgba(255,255,255,.86);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 16px;
+  backdrop-filter: blur(8px);
+}
 .topbar h2 { margin: 4px 0 0; font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.04em; }
 
 .topbar-right {
@@ -72,12 +86,15 @@ body {
   flex-direction: column;
   align-items: flex-end;
   gap: 12px;
+  min-width: min(100%, 560px);
 }
 
 .controls-row {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .top-nav {
@@ -95,6 +112,17 @@ body {
   border-radius: 999px;
   padding: 10px 14px;
   font-weight: 800;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.top-nav a:hover {
+  background: var(--purple-50);
+  border-color: var(--purple-100);
+}
+
+.top-nav a:focus-visible {
+  outline: 2px solid var(--purple-300);
+  outline-offset: 2px;
 }
 
 .top-nav a.active {
@@ -111,6 +139,7 @@ select {
 }
 .section { margin-bottom: 24px; }
 .hero-grid { display: grid; grid-template-columns: 1.15fr 1.85fr; gap: 24px; }
+.hero-grid > * { min-width: 0; }
 .hero-card, .panel, .kpi-card {
   background: rgba(255,255,255,.92);
   border: 1px solid var(--border);
@@ -136,6 +165,7 @@ button.secondary { background: var(--purple-50); color: var(--purple-800); }
 .trend.warn { background: rgba(216,138,19,.14); color: var(--warn); }
 .trend.bad { background: rgba(217,79,112,.14); color: var(--bad); }
 .two-column { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; }
+.two-column > * { min-width: 0; }
 .panel { padding: 24px; overflow: hidden; }
 .panel.large { min-height: 420px; }
 .panel-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
@@ -156,8 +186,8 @@ canvas { width: 100% !important; max-height: 340px; }
 .badge.High { background: rgba(217,79,112,.14); color: var(--bad); }
 .badge.Medium { background: rgba(216,138,19,.14); color: var(--warn); }
 .badge.Low { background: rgba(19,166,107,.12); color: var(--good); }
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; min-width: 900px; }
+.table-wrap { max-width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 840px; }
 th { text-align: left; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; padding: 12px; border-bottom: 1px solid var(--border); }
 td { padding: 14px 12px; border-bottom: 1px solid var(--border); font-size: 14px; }
 td:first-child { font-weight: 900; color: var(--purple-600); }
@@ -172,6 +202,34 @@ td:first-child { font-weight: 900; color: var(--purple-600); }
   .sidebar { position: relative; height: auto; }
   .hero-grid, .two-column { grid-template-columns: 1fr; }
   .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .topbar {
+    position: static;
+  }
+
+  .topbar,
+  .dap-page .top-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .topbar-right {
+    width: 100%;
+    min-width: 0;
+    align-items: stretch;
+  }
+
+  .controls-row {
+    justify-content: flex-start;
+  }
+
+  .top-nav {
+    justify-content: flex-start;
+  }
+
+  .filters {
+    flex-wrap: wrap;
+  }
 }
 @media (max-width: 720px) {
   .main, .sidebar { padding: 18px; }
@@ -184,6 +242,7 @@ td:first-child { font-weight: 900; color: var(--purple-600); }
   .hero-card h3 { font-size: 24px; }
   .funnel-row { grid-template-columns: 1fr; gap: 8px; }
   .funnel-row strong { justify-self: end; }
+  table { min-width: 680px; }
 }
 
 /* DAP effectiveness page styles */
