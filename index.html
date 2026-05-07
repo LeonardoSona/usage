@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>U Application Intelligence | Q1 2026</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">U</div>
+        <div>
+          <h1>UL</h1>
+          <p>Application Intelligence</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#executive" class="active">Summary Overview</a>
+        <a href="#portfolio">Portfolio Intelligence</a>
+        <a href="#actions">Insights to Actions</a>
+        <a href="#ai">AI Adoption Governance</a>
+      </nav>
+
+      <div class="sidebar-card">
+        <span class="label">Reporting period</span>
+        <strong>Q1 2026</strong>
+        <p>Mock Enterprise data across 186 applications, 42,800 employees, and 7 business functions.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">U Application Intelligence · Q1 2026</p>
+          <h2>Summary Overview</h2>
+        </div>
+
+        <div class="topbar-right">
+          <nav class="top-nav" aria-label="Primary page navigation">
+            <a href="index.html" class="active">Summary</a>
+            <a href="dap-effectiveness.html">DAP Effectiveness</a>
+          </nav>
+
+          <div class="controls-row">
+            <div class="filters">
+              <select id="businessUnitFilter">
+                <option value="All">All Business Units</option>
+                <option value="Sales">Sales</option>
+                <option value="Finance">Finance</option>
+                <option value="HR">HR</option>
+                <option value="Procurement">Procurement</option>
+                <option value="IT">IT</option>
+              </select>
+              <select id="riskFilter">
+                <option value="All">All Risk Levels</option>
+                <option value="High">High Risk</option>
+                <option value="Medium">Medium Risk</option>
+                <option value="Low">Low Risk</option>
+              </select>
+            </div>
+
+            <button id="resetFilters">Reset</button>
+          </div>
+        </div>
+      </header>
+
+      <section id="executive" class="section hero-grid">
+        <article class="hero-card">
+          <p class="eyebrow">Insight's</p>
+          <h3>€2.84M annualized software waste identified from low adoption, duplicate tools, and unused licenses.</h3>
+          <p>Recommendation: prioritize CRM workflow guidance, consolidate duplicate survey tools, and review low-use AI assistant licenses in Finance.</p>
+          <div class="hero-actions">
+            <button>View priority actions</button>
+            <button class="secondary">Export narrative</button>
+          </div>
+        </article>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+      </section>
+
+      <section id="portfolio" class="section two-column">
+        <article class="panel large">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Portfolio intelligence</p>
+              <h3>Adoption vs Cost Matrix</h3>
+            </div>
+            <span class="chip">Q1 2026</span>
+          </div>
+          <canvas id="portfolioMatrix"></canvas>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Analytics</p>
+              <h3>Portfolio Health</h3>
+            </div>
+          </div>
+          <canvas id="heartChart"></canvas>
+        </article>
+      </section>
+
+      <section class="section two-column">
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Workflow friction</p>
+              <h3>Where users get stuck</h3>
+            </div>
+          </div>
+          <div class="funnel" id="workflowFunnel"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Application list</p>
+              <h3>Apps needing attention</h3>
+            </div>
+          </div>
+          <div class="app-list" id="appList"></div>
+        </article>
+      </section>
+
+      <section id="actions" class="section panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Insights to actions</p>
+            <h3>Recommended decision queue</h3>
+          </div>
+          <span class="chip warning">Action-oriented analytics</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Priority</th>
+                <th>Application</th>
+                <th>Signal</th>
+                <th>Recommended action</th>
+                <th>Estimated value</th>
+                <th>Owner</th>
+              </tr>
+            </thead>
+            <tbody id="actionTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="ai" class="section two-column">
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">AI adoption governance</p>
+              <h3>AI Assistant ROI by function</h3>
+            </div>
+          </div>
+          <canvas id="aiChart"></canvas>
+        </article>
+
+        
+      </section>
+    </main>
+  </div>
+</body>
+</html>

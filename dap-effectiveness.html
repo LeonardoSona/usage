@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAP Effectiveness Analytics | Userlane Demo</title>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="dap-effectiveness.js" defer></script>
+</head>
+
+<body class="dap-page">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">U</div>
+        <div>
+          <h1>UL</h1>
+          <p>Application Intelligence</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="index.html">Summary Overview</a>
+        <a href="#effectiveness" class="active">DAP Effectiveness</a>
+        <a href="#workflow">Workflow Funnel</a>
+        <a href="#guidance-table">Guidance Table</a>
+        <a href="#hotspots">Friction Hotspots</a>
+      </nav>
+
+      <div class="sidebar-card">
+        <span class="label">Reporting period</span>
+        <strong>Q1 2026</strong>
+        <p>DAP guidance telemetry across walkthroughs, tooltips, checklists, and AI assistant interventions.</p>
+      </div>
+    </aside>
+
+    <main class="main dap-main">
+      <header class="top-header">
+        <div>
+          <p class="eyebrow">U Application Intelligence · Q1 2026</p>
+          <h1>DAP Effectiveness Analytics</h1>
+          <p class="subtitle">
+            Measuring how contextual guidance improves adoption, productivity, support reduction, and workflow success.
+          </p>
+        </div>
+
+        <nav class="top-nav">
+          <a href="index.html">Summary</a>
+          <a href="dap-effectiveness.html" class="active">DAP Effectiveness</a>
+        </nav>
+      </header>
+
+      <section class="filters">
+        <select id="businessUnitFilter">
+          <option value="All">All Business Units</option>
+          <option value="Sales">Sales</option>
+          <option value="Finance">Finance</option>
+          <option value="HR">HR</option>
+          <option value="Procurement">Procurement</option>
+          <option value="IT">IT</option>
+        </select>
+
+        <select id="applicationFilter">
+          <option value="All">All Applications</option>
+        </select>
+
+        <select id="guideTypeFilter">
+          <option value="All">All Guide Types</option>
+          <option value="Walkthrough">Walkthrough</option>
+          <option value="Tooltip">Tooltip</option>
+          <option value="Announcement">Announcement</option>
+          <option value="AI Assistant">AI Assistant</option>
+          <option value="Checklist">Checklist</option>
+        </select>
+
+        <button id="resetFilters">Reset</button>
+      </section>
+
+      <section id="kpiGrid" class="kpi-grid"></section>
+
+      <section class="dashboard-grid">
+      <section id="effectiveness" class="card large-card">
+        <div class="section-header">
+          <h2>Guidance Effectiveness by Application</h2>
+          <p>Are Userlane interventions improving software adoption?</p>
+        </div>
+        <div class="chart-box">
+          <canvas id="effectivenessChart"></canvas>
+        </div>
+      </section>
+
+      <section id="workflow" class="card">
+        <div class="section-header">
+          <h2>Workflow Completion Funnel</h2>
+          <p>Before vs after contextual guidance</p>
+        </div>
+        <div id="workflowFunnel"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <h2>AI Assistant Effectiveness</h2>
+          <p>Resolution, escalation avoidance and productivity impact</p>
+        </div>
+        <div class="chart-box">
+          <canvas id="aiEffectivenessChart"></canvas>
+        </div>
+      </section>
+
+      <section id="guidance-table" class="card large-card">
+        <div class="section-header">
+          <h2>Guidance Performance Table</h2>
+          <p>Which interventions generate measurable business value?</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Guide</th>
+                <th>Application</th>
+                <th>Type</th>
+                <th>Completion</th>
+                <th>Ticket Reduction</th>
+                <th>Training Hours Saved</th>
+                <th>Business Outcome</th>
+              </tr>
+            </thead>
+            <tbody id="guideTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="hotspots" class="card large-card">
+        <div class="section-header">
+          <h2>Friction Hotspots</h2>
+          <p>Where users still struggle after DAP intervention</p>
+        </div>
+
+        <div id="hotspotList"></div>
+      </section>
+
+      </section>
+    </main>
+  </div>
+</body>
+</html>
